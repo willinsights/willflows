@@ -1511,11 +1511,16 @@ Return ONLY valid JSON:
         });
         
         if (imageDownloadResponse.ok) {
+          const rawType = (imageDownloadResponse.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+          const declaredLen = Number(imageDownloadResponse.headers.get("content-length") || "0");
+          const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+          if (!["image/jpeg", "image/png", "image/webp"].includes(rawType) || declaredLen > MAX_IMAGE_BYTES) {
+            throw new Error("Unsupported cover image");
+          }
           const imageBuffer = await imageDownloadResponse.arrayBuffer();
+          if (imageBuffer.byteLength > MAX_IMAGE_BYTES) throw new Error("Cover image too large");
           const imageBytes = new Uint8Array(imageBuffer);
-          
-          // Determine content type
-          const contentType = imageDownloadResponse.headers.get("content-type") || "image/jpeg";
+          const contentType = rawType;
           const extension = contentType.includes("png") ? "png" : contentType.includes("webp") ? "webp" : "jpg";
           
           // Upload to Supabase Storage

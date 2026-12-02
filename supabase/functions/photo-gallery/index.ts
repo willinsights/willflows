@@ -114,7 +114,7 @@ Deno.serve(async (req) => {
   // get
   const { data: photos } = await db.from('gallery_photos').select('id, file_name, preview_path, width, height, is_favorite, position, original_path, storage_provider').eq('gallery_id', g.id).order('position');
   const urlBy = new Map<string, string | null>();
-  for (const p of photos ?? []) urlBy.set(p.preview_path, await readUrl(db, p.storage_provider, p.preview_path, 3600));
+  for (const p of photos ?? []) urlBy.set(p.preview_path, await readUrl(db, p.storage_provider, p.preview_path, 300));
   const { data: comments } = await db.from('photo_comments').select('id, photo_id, parent_id, x, y, body, is_client, author_name, status, created_at').eq('gallery_id', g.id).order('created_at');
   await logAttempt(db, ident, 'photo_gallery', true);
   return json({

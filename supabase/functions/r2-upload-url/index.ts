@@ -223,7 +223,7 @@ serve(async (req) => {
       bucketName,
       uniqueKey,
       (mimeType ? String(mimeType).toLowerCase() : "video/mp4"),
-      3600
+      600
     );
 
     const uploadTicket = await issueUploadTicket({ ...context, user_id: userId, key: uniqueKey, file_name: fileName, file_size: fileSize, expires_at: grantExpiry, replace_version_id: replaceVersionId || null }, supabaseServiceKey);

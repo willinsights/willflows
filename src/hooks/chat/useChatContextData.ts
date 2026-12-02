@@ -71,7 +71,7 @@ export function useChatContextData(params: {
           const userIds = teamData.map((t) => t.user_id);
           const { data: profiles } = await supabase
             .from('profiles')
-            .select('id, full_name, avatar_url, email')
+            .select('id, full_name, avatar_url')
             .in('id', userIds);
 
           const profilesMap: Record<string, any> = {};

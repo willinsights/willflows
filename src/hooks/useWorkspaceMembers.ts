@@ -55,7 +55,6 @@ export function useWorkspaceMembers() {
         is_active,
         profiles!inner (
           full_name,
-          email,
           avatar_url
         )
       `)
@@ -73,7 +72,7 @@ export function useWorkspaceMembers() {
         specialization: member.specialization,
         is_active: member.is_active,
         full_name: member.profiles?.full_name,
-        email: member.profiles?.email,
+        email: undefined,
         avatar_url: member.profiles?.avatar_url,
       }));
       setMembers(formattedMembers);

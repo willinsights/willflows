@@ -330,6 +330,13 @@
       "when": 1796209832688,
       "tag": "0046_former_members_and_gallery_gate",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796224132920,
+      "tag": "0047_security_fixes_batch_3",
+      "breakpoints": true
     }
   ]
 }

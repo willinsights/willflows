@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
     if (!member) return json({ error: 'Sem acesso' }, 403);
     const { data: rows } = await db.from('gallery_photos').select('id, preview_path, storage_provider').eq('gallery_id', g.id);
     const urls: Record<string, string | null> = {};
-    for (const r of rows ?? []) urls[r.id] = await readUrl(db, r.storage_provider, r.preview_path, 3600);
+    for (const r of rows ?? []) urls[r.id] = await readUrl(db, r.storage_provider, r.preview_path, 300);
     return json({ urls });
   }
 
