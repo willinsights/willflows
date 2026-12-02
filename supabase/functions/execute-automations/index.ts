@@ -106,7 +106,8 @@ Deno.serve(async (req) => {
     const hasValidTrial = entitlement?.subscription_status === 'trialing'
       && Number.isFinite(trialEndsAtMs)
       && trialEndsAtMs > Date.now()
-    if (entitlement?.subscription_plan !== 'studio' && !hasValidTrial) {
+    const hasActiveStudio = entitlement?.subscription_plan === 'studio' && entitlement?.subscription_status === 'active'
+    if (!hasActiveStudio && !hasValidTrial) {
       return new Response(JSON.stringify({ executed: 0, skipped: 'plan_not_entitled' }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })

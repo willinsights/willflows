@@ -339,7 +339,7 @@ serve(async (req) => {
     // Action: Full sync
     if (action === 'sync') {
       const results = { synced: 0, errors: [] as string[] };
-      const calendarId = connection.calendar_id || 'primary';
+      const calendarId = 'primary'; // server-selected; never trust stored calendar_id
 
       // Get projects to sync (only recent ones to avoid rate limits)
       const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
@@ -553,7 +553,7 @@ serve(async (req) => {
         });
       }
 
-      const calendarId = connection.calendar_id || 'primary';
+      const calendarId = 'primary'; // server-selected; never trust stored calendar_id
       const now = new Date();
       const timeMin = now.toISOString();
       const timeMax = new Date(now.getTime() + 90 * 24 * 60 * 60 * 1000).toISOString(); // 90 days ahead
