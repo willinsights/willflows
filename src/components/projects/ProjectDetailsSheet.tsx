@@ -310,7 +310,7 @@ export function ProjectDetailsSheet({ open, onOpenChange, project, onUpdate, onS
 
       const { data: existingTeam } = await supabase
         .from('project_team')
-        .select('user_id, invitation_id, phase, payment_amount, cost_amount, payment_status, paid_at')
+        .select('id, user_id, invitation_id, phase, payment_amount, cost_amount, payment_status, paid_at')
         .eq('project_id', project.id);
 
       // Os totais por fase são derivados da equipa (trigger). Se o utilizador alterou
@@ -352,49 +352,57 @@ export function ProjectDetailsSheet({ open, onOpenChange, project, onUpdate, onS
         return { payment_amount: autoValue, cost_amount: totalChanged ? autoValue : null, payment_status: 'pendente', paid_at: null };
       };
 
-      const { error: deleteTeamError } = await supabase.from('project_team').delete().eq('project_id', project.id);
-      if (deleteTeamError) throw deleteTeamError;
-
-      const teamMembers = [
-        ...responsaveisCaptacao.map(memberId => {
-          const isInvitation = memberId.startsWith('inv_');
-          const paymentData = getPaymentData(memberId, 'captacao', valorPorCaptador);
-          return {
-            project_id: project.id,
-            user_id: isInvitation ? null : memberId,
-            invitation_id: isInvitation ? memberId.replace('inv_', '') : null,
-            phase: 'captacao' as const,
-            payment_amount: paymentData.payment_amount,
-            cost_amount: paymentData.cost_amount,
-            paid_at: paymentData.paid_at,
-            payment_status: paymentData.payment_status as 'pendente' | 'pago' | 'vencido' | 'cancelado',
-          };
-        }),
-        ...responsaveisEdicao.map(memberId => {
-          const isInvitation = memberId.startsWith('inv_');
-          const paymentData = getPaymentData(memberId, 'edicao', valorPorEditor);
-          return {
-            project_id: project.id,
-            user_id: isInvitation ? null : memberId,
-            invitation_id: isInvitation ? memberId.replace('inv_', '') : null,
-            phase: 'edicao' as const,
-            payment_amount: paymentData.payment_amount,
-            cost_amount: paymentData.cost_amount,
-            paid_at: paymentData.paid_at,
-            payment_status: paymentData.payment_status as 'pendente' | 'pago' | 'vencido' | 'cancelado',
-          };
-        }),
+      // Atualiza a equipa por diferenças: só apaga quem saiu, só insere quem entrou e
+      // só altera linhas cujo valor muda. Assim ninguém "re-grava" o próprio valor
+      // (bloqueado pela proteção de autopagamento) só por guardar o card.
+      const { data: authData } = await supabase.auth.getUser();
+      const currentUserId = authData.user?.id;
+      const keyOf = (t: { user_id: string | null; invitation_id: string | null; phase: string }) =>
+        `${t.phase}:${t.user_id ?? `inv_${t.invitation_id}`}`;
+      const desired = [
+        ...responsaveisCaptacao.map(id => ({ id, phase: 'captacao' as const, auto: valorPorCaptador })),
+        ...responsaveisEdicao.map(id => ({ id, phase: 'edicao' as const, auto: valorPorEditor })),
       ];
+      const desiredKeys = new Set(desired.map(d => `${d.phase}:${d.id}`));
+      const existingRows = (existingTeam || []) as Array<any>;
 
-      if (teamMembers.length > 0) {
-        const { error: insertTeamError } = await supabase.from('project_team').insert(teamMembers as any);
-        if (insertTeamError) {
-          // Repõe a equipa anterior para não perder responsáveis/valores.
-          if (existingTeam && existingTeam.length > 0) {
-            await supabase.from('project_team').insert(existingTeam.map(t => ({ ...t, project_id: project.id })) as any);
+      const toDelete = existingRows.filter(t => !desiredKeys.has(keyOf(t))).map(t => t.id);
+      if (toDelete.length > 0) {
+        const { error: deleteTeamError } = await supabase.from('project_team').delete().in('id', toDelete);
+        if (deleteTeamError) throw deleteTeamError;
+      }
+
+      const toInsert: any[] = [];
+      for (const d of desired) {
+        const isInvitation = d.id.startsWith('inv_');
+        const existing = existingRows.find(t => keyOf(t) === `${d.phase}:${d.id}`);
+        const totalChanged = d.phase === 'captacao' ? captacaoTotalChanged : edicaoTotalChanged;
+        if (existing) {
+          if (totalChanged && Number(existing.cost_amount ?? NaN) !== d.auto) {
+            const patch: any = { cost_amount: d.auto };
+            if (existing.payment_amount === null) patch.payment_amount = d.auto;
+            const { error: updErr } = await supabase.from('project_team').update(patch).eq('id', existing.id);
+            if (updErr) throw updErr;
           }
-          throw insertTeamError;
+          continue;
         }
+        const isSelf = !isInvitation && d.id === currentUserId;
+        const paymentData = getPaymentData(d.id, d.phase, d.auto);
+        const noValue = isSelf && !d.auto;
+        toInsert.push({
+          project_id: project.id,
+          user_id: isInvitation ? null : d.id,
+          invitation_id: isInvitation ? d.id.replace('inv_', '') : null,
+          phase: d.phase,
+          payment_amount: noValue ? null : paymentData.payment_amount,
+          cost_amount: noValue ? null : paymentData.cost_amount,
+          paid_at: noValue ? null : paymentData.paid_at,
+          payment_status: (noValue ? 'pendente' : paymentData.payment_status) as 'pendente' | 'pago' | 'vencido' | 'cancelado',
+        });
+      }
+      if (toInsert.length > 0) {
+        const { error: insertTeamError } = await supabase.from('project_team').insert(toInsert as any);
+        if (insertTeamError) throw insertTeamError;
       }
       
       toast({ title: 'Projeto atualizado com sucesso' });

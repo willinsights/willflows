@@ -87,7 +87,7 @@ export function useLeads() {
     try {
       const updates: TablesUpdate<'clients'> = {
         lead_status: newStatus,
-        ...extraData,
+        ...(extraData as TablesUpdate<'clients'>),
       };
 
       // If converting to client (ganho), set converted_at
