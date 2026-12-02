@@ -90,7 +90,7 @@ export function useWorkspaceInvitations() {
 
     // Check if user is already a member via profiles
     const { data: existingProfile } = await supabase
-      .from('profiles')
+      .from('profiles_full')
       .select('id')
       .eq('email', email.toLowerCase())
       .single();
@@ -142,7 +142,7 @@ export function useWorkspaceInvitations() {
 
     // Get inviter's profile name
     const { data: inviterProfile } = await supabase
-      .from('profiles')
+      .from('profiles_full')
       .select('full_name, email')
       .eq('id', user.id)
       .single();
@@ -240,7 +240,7 @@ export function useWorkspaceInvitations() {
       const { data: { session } } = await supabase.auth.getSession();
       if (session && currentWorkspace) {
         const { data: inviterProfile } = await supabase
-          .from('profiles')
+          .from('profiles_full')
           .select('full_name, email')
           .eq('id', user?.id)
           .single();

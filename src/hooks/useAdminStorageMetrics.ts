@@ -67,7 +67,7 @@ export function useAdminStorageMetrics() {
         .select(`
           workspace_id,
           role,
-          profile:profiles(email, full_name)
+          profile:profiles_full(email, full_name)
         `)
         .eq('role', 'admin')
         .eq('is_active', true);

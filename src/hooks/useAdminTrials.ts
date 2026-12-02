@@ -64,7 +64,7 @@ export function useAdminTrials() {
             .from('workspace_members')
             .select(`
               user_id,
-              profiles:profiles!workspace_members_user_id_fkey(id, email, full_name)
+              profiles:profiles_full!workspace_members_user_id_fkey(id, email, full_name)
             `)
             .eq('workspace_id', ws.id)
             .eq('role', 'admin')

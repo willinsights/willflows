@@ -127,7 +127,7 @@ export function useAdminData() {
         pageViewsTodayRes,
         activityLogRes,
       ] = await Promise.all([
-        supabase.from('profiles').select('id, email, full_name, created_at, last_login_at, is_blocked'),
+        supabase.from('profiles_full').select('id, email, full_name, created_at, last_login_at, is_blocked'),
         supabase.from('workspaces').select('id, name, subscription_status, subscription_plan, created_at'),
         supabase.from('workspace_members').select('id, user_id, workspace_id, role, is_active'),
         supabase.from('projects').select('id, workspace_id'),

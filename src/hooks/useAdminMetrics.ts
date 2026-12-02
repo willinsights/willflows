@@ -108,7 +108,7 @@ export function useAdminMetrics() {
         systemAdminsResult,
       ] = await Promise.all([
         // Profiles
-        supabase.from('profiles').select('id, is_blocked, created_at, last_login_at'),
+        supabase.from('profiles_full').select('id, is_blocked, created_at, last_login_at'),
         // Subscriptions
         supabase.from('user_subscriptions').select('*'),
         // Workspace members

@@ -53,7 +53,7 @@ export function useAdminUsers(filters: UserFilters) {
     queryFn: async (): Promise<AdminUser[]> => {
       // Fetch profiles with filters
       let query = supabase
-        .from('profiles')
+        .from('profiles_full')
         .select('*')
         .order('created_at', { ascending: false });
 

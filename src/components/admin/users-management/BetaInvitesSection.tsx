@@ -123,7 +123,7 @@ export function BetaInvitesSection() {
           .select('*')
           .order('created_at', { ascending: false }),
         supabase
-          .from('profiles')
+          .from('profiles_full')
           .select('email')
       ]);
 

@@ -70,7 +70,7 @@ export function TeamPerformanceReport() {
           .eq('workspace_id', wsId)
           .order('id')),
         fetchAllAsResult(() => supabase
-          .from('profiles')
+          .from('profiles_full')
           .select('id, full_name, email, avatar_url')
           .order('id')),
       ]);

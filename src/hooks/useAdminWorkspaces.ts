@@ -75,7 +75,7 @@ export function useAdminWorkspaces(filters: WorkspaceFilters) {
           workspace_id,
           role,
           user_id,
-          profile:profiles(id, email, full_name)
+          profile:profiles_full(id, email, full_name)
         `)
         .in('workspace_id', workspaceIds)
         .eq('is_active', true);

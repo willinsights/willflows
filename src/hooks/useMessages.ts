@@ -314,7 +314,7 @@ export function useMessages(conversationId: string | undefined) {
           }
 
           const { data: profile } = await supabase
-            .from('profiles')
+            .from('profiles_full')
             .select('id, full_name, avatar_url, email')
             .eq('id', newMessage.user_id)
             .single();
@@ -426,7 +426,7 @@ export function useThreadMessages(parentMessageId: string | undefined) {
 
       const userIds = [...new Set((data || []).map(m => m.user_id))];
       const { data: profiles } = userIds.length > 0
-        ? await supabase.from('profiles').select('id, full_name, avatar_url, email').in('id', userIds)
+        ? await supabase.from('profiles_full').select('id, full_name, avatar_url, email').in('id', userIds)
         : { data: [] };
 
       const profileMap = new Map((profiles || []).map(p => [p.id, p]));

@@ -107,7 +107,7 @@ export function useConversations() {
       
       if (messageUserIds.length > 0) {
         const { data: msgProfiles } = await supabase
-          .from('profiles')
+          .from('profiles_full')
           .select('id, full_name, email')
           .in('id', messageUserIds);
         
@@ -143,7 +143,7 @@ export function useConversations() {
         
       if (otherUserIds.length > 0) {
           const { data: dmProfiles } = await supabase
-            .from('profiles')
+            .from('profiles_full')
             .select('id, full_name, avatar_url, email')
             .in('id', otherUserIds);
           
@@ -595,7 +595,7 @@ export function useConversation(conversationId: string | undefined) {
       // Fetch profiles separately
       const userIds = memberData.map(m => m.user_id);
       const { data: profiles } = await supabase
-        .from('profiles')
+        .from('profiles_full')
         .select('id, full_name, avatar_url, email')
         .in('id', userIds);
       

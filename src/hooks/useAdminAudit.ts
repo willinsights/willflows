@@ -29,7 +29,7 @@ export function useAdminAudit() {
         .from('admin_audit_log')
         .select(`
           *,
-          admin_profile:profiles!admin_audit_log_admin_user_id_fkey(full_name, email)
+          admin_profile:profiles_full!admin_audit_log_admin_user_id_fkey(full_name, email)
         `)
         .order('created_at', { ascending: false })
         .limit(100);

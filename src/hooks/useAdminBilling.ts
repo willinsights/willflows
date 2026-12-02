@@ -96,7 +96,7 @@ export function useAdminBilling() {
 
       const userIds = subs.map(s => s.user_id);
       const { data: profiles } = await supabase
-        .from('profiles')
+        .from('profiles_full')
         .select('id, email, full_name')
         .in('id', userIds);
 
@@ -140,7 +140,7 @@ export function useAdminBilling() {
 
       const userIds = [...new Set(data.map(i => i.user_id))];
       const { data: profiles } = await supabase
-        .from('profiles')
+        .from('profiles_full')
         .select('id, email')
         .in('id', userIds);
 
@@ -170,7 +170,7 @@ export function useAdminBilling() {
 
       const userIds = subs.map(s => s.user_id);
       const { data: profiles } = await supabase
-        .from('profiles')
+        .from('profiles_full')
         .select('id, email, full_name')
         .in('id', userIds);
 

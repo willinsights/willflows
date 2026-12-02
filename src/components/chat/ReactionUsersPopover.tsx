@@ -28,7 +28,7 @@ export function ReactionUsersPopover({
       if (userIds.length === 0) return [];
       
       const { data } = await supabase
-        .from('profiles')
+        .from('profiles_full')
         .select('id, full_name, avatar_url, email')
         .in('id', userIds);
       

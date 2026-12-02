@@ -84,7 +84,7 @@ export function useChatNotifications() {
           
           // Fetch sender name
           const { data: sender } = await supabase
-            .from('profiles')
+            .from('profiles_full')
             .select('full_name, email')
             .eq('id', newMessage.user_id)
             .single();
