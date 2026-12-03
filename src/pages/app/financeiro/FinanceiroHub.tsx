@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
+import { editKindLabel, projectShortId } from '@/lib/export-project-fields';
 import { searchTextMatches } from '@/lib/search-normalize';
 import { pt } from 'date-fns/locale';
 import { motion } from 'framer-motion';
@@ -562,20 +563,20 @@ function ClosingDetail({
     const title = `Fecho — ${closing.label || 'Sem nome'}`;
     const filename = `fecho-${(closing.label || 'sem-nome').replace(/[^a-zA-Z0-9-_]/g, '_')}-${format(new Date(), 'yyyy-MM-dd')}`;
     if (reconciliation) {
-      const headers = ['Código', 'Projeto', 'Data Entrega', 'Cliente', 'Receita', 'Edição', 'Captação', 'Lucro', 'Meu total', 'Minha parte pendente'];
+      const headers = ['Código', 'ID', 'Projeto', 'Edição/Reedição', 'Data Entrega', 'Cliente', 'Receita', 'Edição', 'Captação', 'Lucro', 'Meu total', 'Minha parte pendente'];
       const rows: (string | number)[][] = reconciliation.projects.map((p) => [
-        p.code, p.name, p.delivered_at ? format(new Date(p.delivered_at), 'dd/MM/yyyy') : '—', p.client,
+        p.code, projectShortId(p.project_id), p.name, editKindLabel(projectMap.get(p.project_id)?.edit_kind), p.delivered_at ? format(new Date(p.delivered_at), 'dd/MM/yyyy') : '—', p.client,
         p.revenue, p.editing, p.capture, p.revenue - p.editing - p.capture - p.extras - p.detailed,
         p.revenue - p.editing, p.personal_pending,
       ]);
       const t = getReconciliationTotals(reconciliation);
-      rows.push(['TOTAL', '', '', '', t.revenue, t.editing, t.capture, t.profit, t.revenue - t.editing, t.pending]);
+      rows.push(['TOTAL', '', '', '', '', '', t.revenue, t.editing, t.capture, t.profit, t.revenue - t.editing, t.pending]);
       return { headers, rows, title, filename: `${filename}-reconciliado` };
     }
     // Colunas: custo do card (cost_amount ?? payment_amount, via projects.custo_*).
     // Meu total = Receita − Edição; Lucro = Receita − (Edição + Captação + Extras + custos detalhados).
     const headers = [
-      'Código', 'Projeto', 'Data Entrega', 'Cliente', 'Colaborador',
+      'Código', 'ID', 'Projeto', 'Edição/Reedição', 'Data Entrega', 'Cliente', 'Colaborador',
       'Receita', 'Edição', 'Captação', 'Lucro', 'Meu total',
     ];
 
@@ -621,7 +622,9 @@ function ClosingDetail({
 
       rows.push([
         p?.project_code || (p?.id || pid).slice(0, 8).toUpperCase(),
+        projectShortId(pid),
         p?.name || pid.slice(0, 8),
+        editKindLabel(p?.edit_kind),
         fmtDate(p?.delivered_at ?? null),
         clientName,
         editorNames,
@@ -634,7 +637,7 @@ function ClosingDetail({
     });
 
     rows.push([
-      'TOTAL', '', '', '', '',
+      'TOTAL', '', '', '', '', '', '',
       formatCurrencyRaw(tot.rev),
       formatCurrencyRaw(tot.ed),
       formatCurrencyRaw(tot.cap),

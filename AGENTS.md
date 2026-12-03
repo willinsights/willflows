@@ -44,3 +44,5 @@
 - MCP: see src/lib/mcp/AGENTS.md.
 - Project money columns: read via projects_full view (NULL without finance access), never select them on projects. Why: every member can read project rows.
 - Profile emails: read via profiles_full (masked). Why: team.view gates contacts.
+
+- Project exports (Excel/PDF) always include Código, short ID and Edição/Reedição via src/lib/export-project-fields.ts. Why: one consistent identification across all exports.

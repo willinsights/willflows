@@ -23,6 +23,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { PaymentFilters, FilterState } from './PaymentFilters';
+import { editKindLabel, projectShortId } from '@/lib/export-project-fields';
 import { PaymentExportButtons } from './PaymentExportButtons';
 import { cn } from '@/lib/utils';
 import { useHideValues } from '@/hooks/useHideValues';
@@ -49,6 +50,7 @@ interface Project {
   delivered_at?: string | null;
   is_delivered?: boolean;
   created_at?: string;
+  edit_kind?: string | null;
 }
 
 interface Client {
@@ -212,6 +214,8 @@ export function FreelancerPaymentsControl({
 
       return {
         id: getProjectCode(projectId),
+        uuid: projectShortId(projectId),
+        edicaoTipo: editKindLabel(projects.find(p => p.id === projectId)?.edit_kind),
         projeto: getProjectName(projectId),
         cliente: getClientName(projectId),
         dataEntrega: deliveredAt ? format(new Date(deliveredAt), 'dd/MM/yyyy') : '-',

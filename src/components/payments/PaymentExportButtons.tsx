@@ -12,6 +12,8 @@ import { generatePdfHtml, printPdf, type PdfStatItem, type PdfTableRow } from '@
 
 export interface ExportData {
   id?: string;
+  uuid?: string;
+  edicaoTipo?: string;
   projeto: string;
   cliente?: string;
   contraparte?: string;
@@ -59,7 +61,9 @@ const typeLabels: Record<string, string> = {
 const columnLabelsMap: Record<string, Record<string, string>> = {
   clients: {
     id: 'Código',
+    uuid: 'ID',
     projeto: 'Projeto',
+    edicaoTipo: 'Edição/Reedição',
     contraparte: 'Cliente',
     dataEntrega: 'Data Entrega',
     vencimento: 'Data Vencimento',
@@ -68,7 +72,9 @@ const columnLabelsMap: Record<string, Record<string, string>> = {
   },
   freelancers: {
     id: 'Código',
+    uuid: 'ID',
     projeto: 'Projeto',
+    edicaoTipo: 'Edição/Reedição',
     cliente: 'Cliente',
     dataEntrega: 'Data Entrega',
     colaboradores: 'Colaboradores',
@@ -77,7 +83,9 @@ const columnLabelsMap: Record<string, Record<string, string>> = {
   },
   custos: {
     id: 'Código',
+    uuid: 'ID',
     projeto: 'Projeto',
+    edicaoTipo: 'Edição/Reedição',
     cliente: 'Cliente',
     dataEntrega: 'Data Entrega',
     status: 'Status',
@@ -85,7 +93,9 @@ const columnLabelsMap: Record<string, Record<string, string>> = {
   },
   previsao: {
     id: 'Código',
+    uuid: 'ID',
     projeto: 'Projeto',
+    edicaoTipo: 'Edição/Reedição',
     contraparte: 'Entidade',
     tipo: 'Tipo',
     dataEntrega: 'Data Entrega',
@@ -95,7 +105,9 @@ const columnLabelsMap: Record<string, Record<string, string>> = {
   },
   invoices: {
     id: 'Código',
+    uuid: 'ID',
     projeto: 'Projeto',
+    edicaoTipo: 'Edição/Reedição',
     contraparte: 'Entidade',
     dataEntrega: 'Data Entrega',
     vencimento: 'Data Vencimento',

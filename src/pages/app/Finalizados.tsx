@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { editKindLabel, projectShortId } from '@/lib/export-project-fields';
 import { Search, Filter, Calendar as CalendarIcon, FileSpreadsheet, FileText, Camera, Film, Video, Eye, EyeOff, X, Users, Lock } from 'lucide-react';
 import { format, isWithinInterval, parseISO, subMonths, addMonths, startOfMonth } from 'date-fns';
 import { usePagination } from '@/hooks/usePagination';
@@ -268,8 +269,8 @@ export default function Finalizados() {
     
     // Build headers based on permissions
     const headers = canViewAllFinancials 
-      ? ['Código', 'Projeto', 'Cliente', 'Tipo', 'Data de Entrega', 'Competência', 'Captação', 'Edição', 'Preço Cliente', 'Custos', 'Lucro']
-      : ['Código', 'Projeto', 'Cliente', 'Tipo', 'Data de Entrega', 'Competência', 'Captação', 'Edição'];
+      ? ['Código', 'ID', 'Projeto', 'Edição/Reedição', 'Cliente', 'Tipo', 'Data de Entrega', 'Competência', 'Captação', 'Edição', 'Preço Cliente', 'Custos', 'Lucro']
+      : ['Código', 'ID', 'Projeto', 'Edição/Reedição', 'Cliente', 'Tipo', 'Data de Entrega', 'Competência', 'Captação', 'Edição'];
     
     const data = completedProjects.map(project => {
       const team = projectTeams[project.id] || { captacao: [], edicao: [] };
@@ -282,7 +283,9 @@ export default function Finalizados() {
       
       const row: (string | number)[] = [
         project.project_code || project.id.slice(0, 8).toUpperCase(),
+        projectShortId(project.id),
         project.name,
+        editKindLabel((project as { edit_kind?: string | null }).edit_kind),
         project.clients?.name || 'Sem cliente',
         typeLabels[project.type],
         project.delivered_at ? format(new Date(project.delivered_at), 'dd/MM/yyyy') : 'N/A',
@@ -398,7 +401,9 @@ export default function Finalizados() {
           <thead>
             <tr>
               <th>Código</th>
+              <th>ID</th>
               <th>Projeto</th>
+              <th>Edição/Reedição</th>
               <th>Cliente</th>
               <th>Tipo</th>
               <th>Data Entrega</th>
@@ -416,7 +421,9 @@ export default function Finalizados() {
               return `
               <tr>
                 <td>${esc(project.project_code || project.id.slice(0, 8).toUpperCase())}</td>
+                <td>${esc(projectShortId(project.id))}</td>
                 <td>${esc(project.name)}</td>
+                <td>${esc(editKindLabel((project as { edit_kind?: string | null }).edit_kind))}</td>
                 <td>${esc(project.clients?.name || 'Sem cliente')}</td>
                 <td>${esc(typeLabels[project.type])}</td>
                 <td>${project.delivered_at ? format(new Date(project.delivered_at), 'dd/MM/yyyy') : 'N/A'}</td>

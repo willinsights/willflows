@@ -24,6 +24,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { PaymentFilters, FilterState } from './PaymentFilters';
+import { editKindLabel, projectShortId } from '@/lib/export-project-fields';
 import { PaymentExportButtons } from './PaymentExportButtons';
 import { cn } from '@/lib/utils';
 import { useHideValues } from '@/hooks/useHideValues';
@@ -45,6 +46,7 @@ export interface ProjectRevenue {
   created_at: string | null;
   delivery_date: string | null;
   delivered_at: string | null;
+  edit_kind?: string | null;
   clients: { name: string } | null;
 }
 
@@ -123,6 +125,8 @@ export function ProjectRevenueControl({
   const exportData = useMemo(() => {
     return filteredProjects.map(project => ({
       id: project.project_code || project.id.slice(0, 8).toUpperCase(),
+      uuid: projectShortId(project.id),
+      edicaoTipo: editKindLabel(project.edit_kind),
       projeto: project.name,
       contraparte: project.clients?.name || '-',
       dataEntrega: project.delivered_at

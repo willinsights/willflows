@@ -10,9 +10,9 @@ import type { ProjectRevenue } from '@/components/payments/ProjectRevenueControl
 const STALE = 30_000;
 
 const COSTS_COLS =
-  'id, name, project_code, custos_extras, custos_extras_payment_status, client_id, created_at, delivery_date, delivered_at, clients(name)';
+  'id, name, project_code, custos_extras, custos_extras_payment_status, client_id, created_at, delivery_date, delivered_at, edit_kind, clients(name)';
 const REVENUE_COLS =
-  'id, name, project_code, agreed_value, client_payment_status, client_payment_due_date, client_id, created_at, delivery_date, delivered_at, clients(name)';
+  'id, name, project_code, agreed_value, client_payment_status, client_payment_due_date, client_id, created_at, delivery_date, delivered_at, edit_kind, clients(name)';
 
 export function usePaymentsData() {
   const { currentWorkspace } = useWorkspace();

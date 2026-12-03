@@ -24,6 +24,7 @@ import { Package } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { cn } from '@/lib/utils';
 import { PaymentFilters, type FilterState } from './PaymentFilters';
+import { editKindLabel, projectShortId } from '@/lib/export-project-fields';
 import { PaymentExportButtons } from './PaymentExportButtons';
 import { useHideValues } from '@/hooks/useHideValues';
 import { paymentStatusLabels as statusLabels, paymentStatusColors as statusColors } from '@/lib/finance/constants';
@@ -38,6 +39,7 @@ export interface ProjectCustoExtra {
   clients?: { name: string } | null;
   delivery_date?: string | null;
   delivered_at?: string | null;
+  edit_kind?: string | null;
 }
 
 interface ExtraCostsPaymentsControlProps {
@@ -95,6 +97,8 @@ export function ExtraCostsPaymentsControl({
   const exportData = useMemo(() => {
     return filteredCosts.map(cost => ({
       id: cost.project_code || cost.id.slice(0, 8).toUpperCase(),
+      uuid: projectShortId(cost.id),
+      edicaoTipo: editKindLabel(cost.edit_kind),
       projeto: cost.name,
       cliente: cost.clients?.name || '-',
       dataEntrega: cost.delivered_at

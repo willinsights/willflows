@@ -153,6 +153,7 @@ export default function FinanceVisao() {
           delivery_date: p.delivery_date,
           delivered_at: p.delivered_at,
           is_delivered: p.is_delivered,
+          edit_kind: (p as { edit_kind?: string | null }).edit_kind ?? null,
         }))}
         filterByUserId={userId}
       />
