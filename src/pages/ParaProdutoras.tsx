@@ -194,7 +194,7 @@ export default function ParaProdutoras() {
               className="relative"
             >
               <img
-                src="/screenshots/banner-kanban.png"
+                src="/screenshots/banner-kanban.webp"
                 alt="Kanban WillFlow para produtoras mostrando fases de pré-produção, produção e pós-produção"
                 className="w-full h-auto"
                 loading="eager"
@@ -267,7 +267,7 @@ export default function ParaProdutoras() {
         icon={FolderKanban}
         title="Kanban por Fases de Produção"
         description="Visualize todas as suas produções organizadas por fase: Pré-Produção, Em Filmagem, Edição, Revisão, Entregue."
-        screenshot="/screenshots/banner-kanban.png"
+        screenshot="/screenshots/banner-kanban.webp"
         features={[
           'Colunas personalizáveis por fase',
           'Arraste projetos entre fases',
@@ -280,7 +280,7 @@ export default function ParaProdutoras() {
         icon={Calendar}
         title="Calendário de Produções"
         description="Veja todas as filmagens e entregas num calendário visual. Sincronização bidirecional com Google Calendar."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         features={[
           'Vista mensal, semanal e diária',
           'Dias de filmagem destacados',
@@ -294,7 +294,7 @@ export default function ParaProdutoras() {
         icon={Users}
         title="Gestão de Equipa de Produção"
         description="Aloque realizadores, diretores de fotografia, operadores de câmara e editores por projeto."
-        screenshot="/screenshots/banner-crm.png"
+        screenshot="/screenshots/banner-crm.webp"
         features={[
           'Equipas por produção',
           'Freelancers integrados',
@@ -307,7 +307,7 @@ export default function ParaProdutoras() {
         icon={BarChart3}
         title="Orçamentos e Margens"
         description="Saiba exatamente quanto ganha em cada produção. Custos de equipa, equipamento e locações centralizados."
-        screenshot="/screenshots/banner-relatorios.png"
+        screenshot="/screenshots/banner-relatorios.webp"
         features={[
           'Orçamento por produção',
           'Despesas categorizadas',

@@ -184,7 +184,7 @@ export default function ParaAgencias() {
               className="relative"
             >
               <img
-                src="/screenshots/banner-dashboard-overview.png"
+                src="/screenshots/banner-dashboard-overview.webp"
                 alt="Dashboard WillFlow para agências de produção mostrando múltiplos projetos e métricas financeiras"
                 className="w-full h-auto"
                 loading="eager"
@@ -240,7 +240,7 @@ export default function ParaAgencias() {
         icon={Users}
         title="Gestão de Equipas e Permissões"
         description="Defina quem pode ver o quê. Permissões granulares por projeto, área financeira e dados sensíveis."
-        screenshot="/screenshots/banner-crm.png"
+        screenshot="/screenshots/banner-crm.webp"
         features={[
           'Roles personalizáveis (admin, gestor, produtor)',
           'Permissões por projeto',
@@ -253,7 +253,7 @@ export default function ParaAgencias() {
         icon={CreditCard}
         title="Pagamentos a Freelancers"
         description="Registe quanto deve a cada freelancer, marque como pago e tenha histórico completo."
-        screenshot="/screenshots/banner-pagamentos.png"
+        screenshot="/screenshots/banner-pagamentos.webp"
         features={[
           'Controlo por projeto e freelancer',
           'Alertas de pagamentos pendentes',
@@ -267,7 +267,7 @@ export default function ParaAgencias() {
         icon={BarChart3}
         title="Relatórios em Tempo Real"
         description="Saiba exatamente como está a performance da sua agência. Receita, margem, projetos e muito mais."
-        screenshot="/screenshots/banner-relatorios.png"
+        screenshot="/screenshots/banner-relatorios.webp"
         features={[
           'Dashboard financeiro completo',
           'Margem por projeto calculada',
@@ -280,7 +280,7 @@ export default function ParaAgencias() {
         icon={MessageSquare}
         title="Chat Interno por Projeto"
         description="Mantenha toda a comunicação da equipa organizada. Cada projeto tem o seu canal dedicado."
-        screenshot="/screenshots/banner-chat.png"
+        screenshot="/screenshots/banner-chat.webp"
         features={[
           'Canais por projeto',
           'Mensagens diretas',

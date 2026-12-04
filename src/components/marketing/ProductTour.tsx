@@ -1,10 +1,10 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const tabs = [
-  { id: 'kanban', label: 'Quadro', img: '/screenshots/banner-kanban.png', title: 'Da captação à entrega num só quadro', text: 'Arraste cada projeto entre fases. Quando a captação termina, o projeto passa para a edição.' },
-  { id: 'aprovacao', label: 'Aprovação', img: '/screenshots/banner-video-approval.png', title: 'O cliente aprova com a sua marca', text: 'Envie um link. O cliente vê o vídeo, comenta no momento exato e aprova sem criar conta.' },
-  { id: 'calendario', label: 'Calendário', img: '/screenshots/banner-calendario.png', title: 'Gravações, sessões e prazos juntos', text: 'Veja a semana da equipa e ligue o Google Calendar nos planos que o incluem.' },
-  { id: 'financas', label: 'Finanças', img: '/screenshots/banner-pagamentos.png', title: 'O que entrou, o que falta e o que pagar', text: 'Acompanhe pagamentos de clientes e da equipa, com valores em EUR ou BRL.' },
+  { id: 'kanban', label: 'Quadro', img: '/screenshots/banner-kanban.webp', title: 'Da captação à entrega num só quadro', text: 'Arraste cada projeto entre fases. Quando a captação termina, o projeto passa para a edição.' },
+  { id: 'aprovacao', label: 'Aprovação', img: '/screenshots/banner-video-approval.webp', title: 'O cliente aprova com a sua marca', text: 'Envie um link. O cliente vê o vídeo, comenta no momento exato e aprova sem criar conta.' },
+  { id: 'calendario', label: 'Calendário', img: '/screenshots/banner-calendario.webp', title: 'Gravações, sessões e prazos juntos', text: 'Veja a semana da equipa e ligue o Google Calendar nos planos que o incluem.' },
+  { id: 'financas', label: 'Finanças', img: '/screenshots/banner-pagamentos.webp', title: 'O que entrou, o que falta e o que pagar', text: 'Acompanhe pagamentos de clientes e da equipa, com valores em EUR ou BRL.' },
 ];
 
 export function ProductTour() {

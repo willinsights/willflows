@@ -127,7 +127,7 @@ export default function ChatFeature() {
         title="Chat de Equipa que"
         titleHighlight="Cria Resultados"
         subtitle="Comunicação interna integrada aos projetos. Cada mensagem conectada ao contexto. Transforma conversas em ações sem sair do chat."
-        screenshot="/screenshots/banner-chat.png"
+        screenshot="/screenshots/banner-chat.webp"
       />
 
       {/* Clarificação */}
@@ -165,7 +165,7 @@ export default function ChatFeature() {
         icon={Hash}
         title="Canais por Projeto"
         description="Cada projeto tem automaticamente o seu próprio canal. O contexto está sempre visível — nunca mais perca tempo a procurar conversas."
-        screenshot="/screenshots/banner-chat.png"
+        screenshot="/screenshots/banner-chat.webp"
         features={[
           'Canal criado automaticamente com cada projeto',
           'Painel lateral com detalhes do projeto',
@@ -178,7 +178,7 @@ export default function ChatFeature() {
         icon={CheckSquare}
         title="Criar Tarefas de Mensagens"
         description="Transforme qualquer mensagem numa tarefa com um clique. Atribua a um membro, defina prazo e veja-a aparecer no Kanban."
-        screenshot="/screenshots/banner-chat.png"
+        screenshot="/screenshots/banner-chat.webp"
         features={[
           'Um clique para criar tarefa',
           'Atribuir a qualquer membro da equipa',
@@ -192,7 +192,7 @@ export default function ChatFeature() {
         icon={Clock}
         title="Follow-ups e Lembretes"
         description="Marque mensagens para follow-up e receba lembretes. Nunca mais esqueça um compromisso ou pedido importante."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         features={[
           'Marcar mensagem para follow-up',
           'Definir data e hora do lembrete',
@@ -205,7 +205,7 @@ export default function ChatFeature() {
         icon={Reply}
         title="Threads e Reações"
         description="Mantenha conversas organizadas com threads. Reaja a mensagens sem poluir o feed principal."
-        screenshot="/screenshots/banner-chat.png"
+        screenshot="/screenshots/banner-chat.webp"
         features={[
           'Threads para discussões paralelas',
           'Reações com emojis',
@@ -219,7 +219,7 @@ export default function ChatFeature() {
         icon={Paperclip}
         title="Anexos e Pesquisa"
         description="Partilhe ficheiros, imagens e vídeos diretamente no chat. Pesquise em todas as conversas instantaneamente."
-        screenshot="/screenshots/banner-chat.png"
+        screenshot="/screenshots/banner-chat.webp"
         features={[
           'Upload de imagens e vídeos',
           'Partilha de documentos',

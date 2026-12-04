@@ -167,7 +167,7 @@ export default function VideoApprovalFeature() {
               className="mt-12 relative"
             >
               <img
-                src="/screenshots/banner-video-approval.png"
+                src="/screenshots/banner-video-approval.webp"
                 alt="Interface WillFlow de aprovação de vídeo com player, comentários por timestamp e comparação de versões"
                 title="Aprovação de Vídeo para Clientes"
                 className="relative w-full h-auto max-w-4xl mx-auto"
@@ -226,7 +226,7 @@ export default function VideoApprovalFeature() {
         icon={MessageSquare}
         title="Comentários por Timecode SMPTE"
         description="Clientes clicam no vídeo para marcar o segundo exato. Formato profissional HH:MM:SS:FF usado pela indústria."
-        screenshot="/screenshots/banner-studio-review.png"
+        screenshot="/screenshots/banner-studio-review.webp"
         screenshotAlt="Interface de comentários por timestamp no WillFlow mostrando feedback de cliente com timecode SMPTE profissional"
         features={[
           'Click-to-comment no player',
@@ -240,7 +240,7 @@ export default function VideoApprovalFeature() {
         icon={GitCompare}
         title="Comparação de Versões A/B"
         description="Carregue múltiplas versões (V1, V2, V3...) e alterne instantaneamente mantendo o mesmo timecode."
-        screenshot="/screenshots/banner-video-approval.png"
+        screenshot="/screenshots/banner-video-approval.webp"
         screenshotAlt="Comparação de versões A/B no WillFlow permitindo alternar entre V1 e V2 do vídeo no mesmo timestamp"
         features={[
           'Várias versões por vídeo, dentro do armazenamento do plano',
@@ -255,7 +255,7 @@ export default function VideoApprovalFeature() {
         icon={Shield}
         title="Portal Seguro para Clientes"
         description="Links únicos por projeto. Protegidos contra indexação e com política de retenção automática."
-        screenshot="/screenshots/banner-studio-review.png"
+        screenshot="/screenshots/banner-studio-review.webp"
         screenshotAlt="Portal seguro Studio Review do WillFlow com link único para cliente visualizar e aprovar vídeos"
         features={[
           'Token único por cliente',

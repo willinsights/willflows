@@ -124,7 +124,7 @@ export default function KanbanFeature() {
         title="Kanban que Entende"
         titleHighlight="Produção Visual"
         subtitle="Quadro visual desenhado para o fluxo de trabalho de fotografia e vídeo. Da captação à entrega, com transições automáticas entre fases."
-        screenshot="/screenshots/banner-kanban.png"
+        screenshot="/screenshots/banner-kanban.webp"
       />
 
       <FlowDiagram
@@ -138,7 +138,7 @@ export default function KanbanFeature() {
         icon={Columns}
         title="Colunas Customizáveis"
         description="Adapte o quadro ao seu fluxo de trabalho. Crie colunas para cada fase do seu processo — orçamento, aprovação, captação, edição, revisão."
-        screenshot="/screenshots/banner-kanban.png"
+        screenshot="/screenshots/banner-kanban.webp"
         features={[
           'Criar as colunas de que precisa',
           'Cores personalizadas por coluna',
@@ -151,7 +151,7 @@ export default function KanbanFeature() {
         icon={GripVertical}
         title="Drag & Drop Intuitivo"
         description="Mova projetos entre colunas com um simples arrasto. Veja instantaneamente onde cada projeto está no pipeline."
-        screenshot="/screenshots/banner-kanban.png"
+        screenshot="/screenshots/banner-kanban.webp"
         features={[
           'Arrastar projetos entre colunas',
           'Reordenar dentro da mesma coluna',
@@ -165,7 +165,7 @@ export default function KanbanFeature() {
         icon={Filter}
         title="Filtros Avançados"
         description="Encontre projetos instantaneamente. Filtre por cliente, tipo (foto/vídeo), prioridade, responsável ou qualquer combinação."
-        screenshot="/screenshots/banner-kanban.png"
+        screenshot="/screenshots/banner-kanban.webp"
         features={[
           'Filtro por cliente',
           'Filtro por tipo de projeto',
@@ -178,7 +178,7 @@ export default function KanbanFeature() {
         icon={AlertTriangle}
         title="Alertas de Checklist"
         description="Não deixe projetos avançar sem cumprir requisitos. Alertas visuais quando há itens de checklist pendentes."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         features={[
           'Checklist por fase do projeto',
           'Alerta visual no cartão',

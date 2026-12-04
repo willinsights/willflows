@@ -111,7 +111,7 @@ export default function VsClickUp() {
               className="hidden lg:block"
             >
               <img
-                src="/screenshots/banner-dashboard-overview.png"
+                src="/screenshots/banner-dashboard-overview.webp"
                 alt="Dashboard WillFlow - sistema completo de gestão para produção visual"
                 className="w-full h-auto"
                 loading="eager"

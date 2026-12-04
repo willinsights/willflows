@@ -124,7 +124,7 @@ export default function CalendarioFeature() {
         title="Calendário que"
         titleHighlight="Trabalha Consigo"
         subtitle="Todos os seus compromissos num só lugar. Sincronização com Google Calendar, eventos de projeto automáticos e vistas flexíveis."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
       />
 
       <FlowDiagram
@@ -138,7 +138,7 @@ export default function CalendarioFeature() {
         icon={CalendarDays}
         title="Vistas Flexíveis"
         description="Veja a sua agenda como preferir. Vista de mês para planeamento, semana para gestão diária, ou dia para foco total."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         features={[
           'Vista de mês completo',
           'Vista de semana detalhada',
@@ -151,7 +151,7 @@ export default function CalendarioFeature() {
         icon={RefreshCw}
         title="Sincronização Google Calendar"
         description="Conecte o seu Google Calendar e veja todos os eventos num só lugar. Sincronização bidirecional — crie no WillFlow, aparece no Google e vice-versa."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         features={[
           'Sincronização bidirecional',
           'Múltiplos calendários Google',
@@ -165,7 +165,7 @@ export default function CalendarioFeature() {
         icon={CalendarClock}
         title="Eventos de Projeto"
         description="Quando cria um projeto com data de sessão, o evento aparece automaticamente no calendário. Com todos os detalhes do projeto visíveis."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         features={[
           'Eventos criados automaticamente',
           'Detalhes do projeto no evento',
@@ -178,7 +178,7 @@ export default function CalendarioFeature() {
         icon={GripVertical}
         title="Reagendar com Drag & Drop"
         description="Mudou a data da sessão? Arraste o evento para o novo dia. O projeto é atualizado automaticamente."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         features={[
           'Arrastar para nova data',
           'Ajustar horário facilmente',

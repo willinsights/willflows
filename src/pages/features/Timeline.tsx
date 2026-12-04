@@ -273,7 +273,7 @@ export default function TimelineFeature() {
         icon={Move}
         title="Arraste e Reorganize"
         description="Interface drag & drop intuitiva. Mova segmentos e veja a timeline actualizar automaticamente."
-        screenshot="/screenshots/banner-kanban.png"
+        screenshot="/screenshots/banner-kanban.webp"
         screenshotAlt="Interface drag and drop do WillFlow para reorganizar segmentos de timeline de vídeo"
         features={[
           'Drag & drop fluido',
@@ -287,7 +287,7 @@ export default function TimelineFeature() {
         icon={Copy}
         title="Templates Reutilizáveis"
         description="Guarde estruturas como templates. Aplique a novos projetos com um clique."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         screenshotAlt="Biblioteca de templates de timeline do WillFlow para reutilizar estruturas de vídeo"
         features={[
           'Guardar como template',

@@ -122,7 +122,7 @@ export default function RelatoriosFeature() {
         title="Dados que"
         titleHighlight="Contam Histórias"
         subtitle="Entenda o seu negócio com relatórios visuais. Top clientes, tendências, performance da equipa — tudo atualizado em tempo real."
-        screenshot="/screenshots/banner-relatorios.png"
+        screenshot="/screenshots/banner-relatorios.webp"
       />
 
       <FlowDiagram
@@ -136,7 +136,7 @@ export default function RelatoriosFeature() {
         icon={Users}
         title="Top Clientes por Receita"
         description="Saiba quem são os seus melhores clientes. Veja quem gera mais receita, quantos projetos fizeram, e como evoluem ao longo do tempo."
-        screenshot="/screenshots/banner-relatorios.png"
+        screenshot="/screenshots/banner-relatorios.webp"
         features={[
           'Ranking de clientes por receita',
           'Número de projetos por cliente',
@@ -149,7 +149,7 @@ export default function RelatoriosFeature() {
         icon={PieChart}
         title="Projetos por Categoria"
         description="Entenda que tipos de projeto dominam o seu negócio. Fotografia vs vídeo, eventos vs comercial, hotéis vs restaurantes."
-        screenshot="/screenshots/banner-relatorios.png"
+        screenshot="/screenshots/banner-relatorios.webp"
         features={[
           'Distribuição por tipo',
           'Distribuição por categoria',
@@ -163,7 +163,7 @@ export default function RelatoriosFeature() {
         icon={TrendingUp}
         title="Tendências Mensais"
         description="Veja como o seu negócio evolui mês a mês. Receita, número de projetos, margem média — tudo em gráficos claros."
-        screenshot="/screenshots/banner-relatorios.png"
+        screenshot="/screenshots/banner-relatorios.webp"
         features={[
           'Gráfico de receita mensal',
           'Comparação com período anterior',
@@ -176,7 +176,7 @@ export default function RelatoriosFeature() {
         icon={ArrowUpDown}
         title="Performance da Equipa"
         description="Acompanhe a produtividade de cada membro. Projetos atribuídos, concluídos, tempo médio por fase."
-        screenshot="/screenshots/banner-relatorios.png"
+        screenshot="/screenshots/banner-relatorios.webp"
         features={[
           'Projetos por membro',
           'Taxa de conclusão',

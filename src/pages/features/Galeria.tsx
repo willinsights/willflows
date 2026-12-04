@@ -55,7 +55,7 @@ export default function GaleriaFeature() {
         title="Entregue as fotos numa"
         titleHighlight="galeria privada"
         subtitle="Cada projeto tem a sua galeria. O cliente abre um link seguro, escolhe as favoritas e descarrega as fotos — sem WeTransfer nem pastas soltas."
-        screenshot="/screenshots/banner-dashboard-overview.png"
+        screenshot="/screenshots/banner-dashboard-overview.webp"
       />
 
       <FlowDiagram title="Da sessão à entrega" subtitle="Tudo dentro do mesmo projeto" steps={flowSteps} direction="horizontal" />
@@ -64,14 +64,14 @@ export default function GaleriaFeature() {
         icon={LinkIcon}
         title="Link privado para o cliente"
         description="O cliente vê a galeria por um link único, sem precisar de criar conta. Só quem tem o link consegue abrir."
-        screenshot="/screenshots/banner-dashboard-overview.png"
+        screenshot="/screenshots/banner-dashboard-overview.webp"
         features={['Sem conta para o cliente', 'Funciona no telemóvel', 'Ligada ao projeto e ao cliente']}
       />
       <FeatureSection
         icon={Heart}
         title="Favoritas e seleção"
         description="O cliente marca as fotos de que mais gosta e você vê logo a seleção no projeto."
-        screenshot="/screenshots/banner-kanban.png"
+        screenshot="/screenshots/banner-kanban.webp"
         features={['Marcar favoritas', 'Ver a seleção no estúdio', 'Menos emails de ida e volta']}
         reversed
       />
@@ -79,14 +79,14 @@ export default function GaleriaFeature() {
         icon={Droplets}
         title="Marca de água e download"
         description="Mostre as provas com marca de água e liberte o download quando quiser."
-        screenshot="/screenshots/banner-pagamentos.png"
+        screenshot="/screenshots/banner-pagamentos.webp"
         features={['Marca de água nas provas', 'Download controlado por si', 'Registo de quando o cliente descarregou']}
       />
       <FeatureSection
         icon={Clock}
         title="Data de expiração"
         description="Defina até quando a galeria fica disponível e mantenha o espaço de armazenamento organizado."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         features={['Expiração por galeria', 'Espaço usado visível no plano', 'Entrega simples']}
         reversed
       />

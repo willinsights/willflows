@@ -165,7 +165,7 @@ export default function ParaFotografos() {
               className="relative"
             >
               <img
-                src="/screenshots/banner-dashboard-overview.png"
+                src="/screenshots/banner-dashboard-overview.webp"
                 alt="Dashboard WillFlow para fotógrafos mostrando métricas de sessões, receitas mensais e projetos pendentes organizados por fase"
                 title="Dashboard WillFlow para Fotógrafos"
                 className="w-full h-auto"
@@ -210,7 +210,7 @@ export default function ParaFotografos() {
         icon={Image}
         title="Kanban Visual de Sessões"
         description="Visualize todas as suas sessões organizadas por fase: Agendadas, Em Captação, Edição, Prontas para Entrega."
-        screenshot="/screenshots/banner-kanban.png"
+        screenshot="/screenshots/banner-kanban.webp"
         screenshotAlt="Quadro Kanban WillFlow para fotógrafos com sessões fotográficas organizadas por fases de produção: agendamento, captação, edição e entrega"
         features={[
           'Arraste sessões entre fases',
@@ -224,7 +224,7 @@ export default function ParaFotografos() {
         icon={CalendarCheck}
         title="Calendário Sincronizado"
         description="Todas as sessões e entregas num calendário visual com sincronização Google Calendar bidirecional."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         screenshotAlt="Calendário WillFlow sincronizado com Google Calendar mostrando sessões fotográficas agendadas, datas de entrega e eventos de produção"
         features={[
           'Vista mensal, semanal e diária',
@@ -239,7 +239,7 @@ export default function ParaFotografos() {
         icon={Users}
         title="CRM para Fotógrafos"
         description="Mantenha o histórico completo de cada cliente: sessões anteriores, preferências e comunicações."
-        screenshot="/screenshots/banner-crm.png"
+        screenshot="/screenshots/banner-crm.webp"
         screenshotAlt="CRM WillFlow para fotógrafos com ficha de cliente, histórico de sessões anteriores, notas de preferências e registo de comunicações"
         features={[
           'Ficha de cliente completa',
@@ -253,7 +253,7 @@ export default function ParaFotografos() {
         icon={CreditCard}
         title="Controlo de Pagamentos"
         description="Nunca perca um pagamento. Visualize o que está pendente, vencido e quanto tem a receber."
-        screenshot="/screenshots/banner-pagamentos.png"
+        screenshot="/screenshots/banner-pagamentos.webp"
         screenshotAlt="Gestão de pagamentos WillFlow para fotógrafos mostrando valores pendentes, pagamentos vencidos e relatório de cash flow por sessão"
         features={[
           'Pagamentos por sessão',

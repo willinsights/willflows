@@ -235,7 +235,7 @@ export default function Landing() {
   };
 
   const heroScreenshots = [
-    { src: '/screenshots/banner-dashboard-overview.png', alt: 'Dashboard WillFlow' },
+    { src: '/screenshots/banner-dashboard-overview.webp', alt: 'Dashboard WillFlow' },
   ];
 
   return (

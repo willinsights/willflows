@@ -168,7 +168,7 @@ export default function ParaVideomakers() {
               className="relative"
             >
               <img
-                src="/screenshots/banner-kanban.png"
+                src="/screenshots/banner-kanban.webp"
                 alt="Quadro Kanban WillFlow para produção de vídeo mostrando projetos organizados por fases: briefing, pré-produção, filmagem, edição, colorização e entrega"
                 title="Kanban WillFlow para Videomakers"
                 className="w-full h-auto"
@@ -213,7 +213,7 @@ export default function ParaVideomakers() {
         icon={Clapperboard}
         title="Kanban com Fases de Produção"
         description="Colunas específicas para vídeo: Briefing, Pré-produção, Filmagem, Edição, Color, Som e Entrega."
-        screenshot="/screenshots/banner-kanban.png"
+        screenshot="/screenshots/banner-kanban.webp"
         screenshotAlt="Quadro Kanban WillFlow com fases de produção de vídeo personalizáveis: briefing, pré-produção, filmagem, edição, colorização, design de som e entrega"
         features={[
           'Fases personalizáveis',
@@ -227,7 +227,7 @@ export default function ParaVideomakers() {
         icon={CalendarCheck}
         title="Timeline de Produções"
         description="Visualize todas as filmagens e deadlines num calendário visual com sync Google Calendar."
-        screenshot="/screenshots/banner-calendario.png"
+        screenshot="/screenshots/banner-calendario.webp"
         screenshotAlt="Timeline WillFlow para videomakers com calendário de filmagens, deadlines de entrega e sincronização bidirecional com Google Calendar"
         features={[
           'Vista de timeline',
@@ -242,7 +242,7 @@ export default function ParaVideomakers() {
         icon={Users}
         title="Gestão de Equipa"
         description="Atribua tarefas a operadores, editores, coloristas e designers de som. Veja quem está livre."
-        screenshot="/screenshots/banner-dashboard-overview.png"
+        screenshot="/screenshots/banner-dashboard-overview.webp"
         screenshotAlt="Dashboard WillFlow para gestão de equipa de vídeo mostrando atribuição de tarefas a operadores de câmara, editores, coloristas e designers de som"
         features={[
           'Membros por projeto',
@@ -256,7 +256,7 @@ export default function ParaVideomakers() {
         icon={CreditCard}
         title="Orçamentos & Pagamentos"
         description="Controle custos de produção, pagamentos a freelancers e faturas de clientes num só lugar."
-        screenshot="/screenshots/banner-pagamentos.png"
+        screenshot="/screenshots/banner-pagamentos.webp"
         screenshotAlt="Gestão de orçamentos e pagamentos WillFlow para produção de vídeo com controlo de custos de freelancers, faturas de clientes e cálculo automático de margem"
         features={[
           'Orçamento por projeto',
@@ -271,7 +271,7 @@ export default function ParaVideomakers() {
         icon={FolderOpen}
         title="Media Hub Centralizado"
         description="Centralize todos os links: drives, proxies, masters, entregas Vimeo/YouTube e mais."
-        screenshot="/screenshots/banner-chat.png"
+        screenshot="/screenshots/banner-chat.webp"
         screenshotAlt="Media Hub WillFlow para videomakers centralizando links de drives, proxies, masters, entregas Vimeo, YouTube e outros ficheiros de produção"
         features={[
           'Links por projeto',
@@ -285,7 +285,7 @@ export default function ParaVideomakers() {
         icon={BarChart3}
         title="Relatórios de Produção"
         description="Veja a performance da sua produtora: projetos por mês, receita, margens e tendências."
-        screenshot="/screenshots/banner-relatorios.png"
+        screenshot="/screenshots/banner-relatorios.webp"
         features={[
           'Dashboard financeiro',
           'Projetos por categoria',
